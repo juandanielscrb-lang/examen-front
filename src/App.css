@@ -1,184 +1,171 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
-
-  &:hover {
-    border-color: var(--accent-border);
-  }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-}
-
-.hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
-}
-
-#center {
+.app {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  gap: 25px;
-  place-content: center;
+}
+
+.contenido {
+  flex: 1;
+  width: min(70rem, 100% - 2rem);
+  margin-inline: auto;
+  padding-block: 2rem;
+}
+
+/* ===== Capa 1: Tokens base en hexadecimal ===== */
+:root {
+  --neutro-50: #f8fafc;
+  --neutro-100: #f1f5f9;
+  --neutro-200: #cbd5e1;
+  --neutro-800: #1e293b;
+  --neutro-900: #0f172a;
+  --verde-600: #15803d;
+  --verde-700: #166534;
+  --ambar-400: #fbbf24;
+  --ambar-500: #f59e0b;
+  --blanco: #ffffff;
+
+  /* ===== Capa 2: Tokens semánticos (60-30-10) ===== */
+  --color-fondo: var(--neutro-50);
+  --color-superficie: var(--blanco);
+  --color-borde: var(--neutro-200);
+  --color-texto: var(--neutro-900);
+  --color-texto-invertido: var(--blanco);
+  --color-primario: var(--verde-600);
+  --color-primario-hover: var(--verde-700);
+  --color-acento: var(--ambar-500);
+  --color-acento-suave: var(--ambar-400);
+}
+
+/* ===== Footer ===== */
+.footer {
+  background-color: var(--neutro-900);
+  color: var(--neutro-100);
+  border-top: 2px solid var(--color-primario);
+  padding-block: 1.25rem;
+  padding-inline: 1rem;
+  margin-top: auto;
+}
+
+.footer__contenedor {
+  width: min(72rem, 100% - 2rem);
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer__autor {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.footer__apis {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.footer__enlace {
+  color: var(--color-acento-suave);
+  text-decoration: none;
+  padding: 0.25em 0.5em;
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+.footer__enlace:hover {
+  color: var(--color-texto-invertido);
+  border-color: var(--color-acento-suave);
+}
+
+.footer__enlace:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ===== Header ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  padding-block: 0.875rem;
+  padding-inline: 1rem;
+}
+
+.header__contenedor {
+  width: min(72rem, 100% - 2rem);
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header__marca {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.header__logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 6px;
+  border: 1px solid var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-texto-invertido);
+  font-size: 1rem;
+  font-weight: 700;
+  display: grid;
   place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.header__nombre {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-texto);
+  letter-spacing: -0.01em;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
-
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-  }
+.header__canasta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5em 1em;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--color-primario);
+  background-color: var(--color-primario);
+  color: var(--color-texto-invertido);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+.header__canasta-btn:hover {
+  background-color: var(--color-primario-hover);
+  border-color: var(--color-primario-hover);
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+.header__canasta-btn:active {
+  transform: scale(0.98);
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
+.header__canasta-btn:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
-  }
-
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
-  }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
-  }
+.header__contador {
+  background-color: var(--color-acento);
+  color: var(--color-texto);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
 }
