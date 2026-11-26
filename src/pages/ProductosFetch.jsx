@@ -77,7 +77,7 @@ function ProductosFetch() {
   if (error) {
     return (
       <div className="estado estado--error" role="alert">
-        ⚠️ {error}
+         {error}
       </div>
     );
   }
