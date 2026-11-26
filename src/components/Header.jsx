@@ -14,9 +14,9 @@ function Header() {
   // Efecto (RF-01): actualiza el <title> cuando cambia la cantidad en la canasta
   useEffect(() => {
     if (totalUnidades > 0) {
-      document.title = `(${totalUnidades}) Evidencia final`;
+      document.title = `(${totalUnidades}) MercaCauca`;
     } else {
-      document.title = 'Evidencia final';
+      document.title = 'MercaCauca';
     }
   }, [totalUnidades]);
 

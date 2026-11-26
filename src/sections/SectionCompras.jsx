@@ -1,6 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
 
-import banner from '../assets/hero.png';
 import useCarritoStore from '../store/useCarritoStore.js';
 
 function SectionCompras() {
@@ -9,12 +8,6 @@ function SectionCompras() {
 
   return (
     <section className="seccion" aria-label="Sección Mis compras">
-      <img
-        src={banner}
-        alt="Portada de la sección Mis compras de MercaCauca"
-        className="seccion__banner"
-      />
-
       <nav className="pestanas" aria-label="Subpáginas de compras">
         <NavLink to="/compras" end className="pestanas__item">
           Mi canasta ({distintos})
