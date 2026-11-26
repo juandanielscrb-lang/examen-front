@@ -1,10 +1,17 @@
-
+// ============================================================
+// Resumen.jsx — RESUMEN DE LA COMPRA (RF-10 y RF-11)
+// Ruta: /compras/resumen (hija de SectionCompras)
+//
+// - Calcula totales a partir del estado global (Zustand).
+// - useState local para el mensaje de "compra finalizada".
+// - useEffect para ocultar ese mensaje después de 4 segundos
+//   (temporizador con función de limpieza).
+// ============================================================
 import { useState, useEffect } from 'react';
 
 import { useCarritoStore } from '../store/useCarritoStore.js';
-import { formatearPrecio } from '../utils/formato.js';
 
-const COSTO_ENVIO = 5; // USD fijos de envío (valor de ejemplo)
+const COSTO_ENVIO = 5;
 
 function Resumen() {
   const productos = useCarritoStore((state) => state.productos);
@@ -14,28 +21,28 @@ function Resumen() {
 
   // ---------- CÁLCULOS (derivados del estado) ----------
   const unidades = productos.reduce((acc, p) => acc + p.cantidad, 0);
-  const subtotal = productos.reduce((acc, p) => acc + p.precio * p.cantidad, 0);
+  const subtotal = productos.reduce((acc, p) => acc + Number(p.precio) * p.cantidad, 0);
   const envio = productos.length > 0 ? COSTO_ENVIO : 0;
   const total = subtotal + envio;
 
   // ---------- EFECTO: borrar el mensaje a los 4 s ----------
   useEffect(() => {
-    if (!mensaje) return; 
+    if (!mensaje) return;
 
     const temporizador = setTimeout(() => setMensaje(''), 4000);
 
-    // Limpieza: si el componente se desmonta antes, cancelamos
+    // Limpieza: si el componente se desmonta antes, cancela el temporizador
     return () => clearTimeout(temporizador);
   }, [mensaje]);
 
   const finalizarCompra = () => {
-    setMensaje(`¡Gracias por tu compra de ${formatearPrecio(total)}! 🎉`);
-    vaciarCarrito(); // acción de Zustand
+    setMensaje(`¡Gracias por tu compra de $${total.toFixed(2)} en MercaCauca! 🎉`);
+    vaciarCarrito();
   };
 
   return (
     <div className="resumen">
-      <h2>Resumen de compra</h2>
+      <h2>Resumen de mi pedido</h2>
 
       <dl className="resumen__tabla">
         <dt>Productos distintos</dt>
@@ -45,17 +52,16 @@ function Resumen() {
         <dd>{unidades}</dd>
 
         <dt>Subtotal</dt>
-        <dd>{formatearPrecio(subtotal)}</dd>
+        <dd>${subtotal.toFixed(2)}</dd>
 
         <dt>Envío</dt>
-        <dd>{formatearPrecio(envio)}</dd>
+        <dd>${envio.toFixed(2)}</dd>
 
         <dt className="resumen__total">Total</dt>
-        <dd className="resumen__total">{formatearPrecio(total)}</dd>
+        <dd className="resumen__total">${total.toFixed(2)}</dd>
       </dl>
 
       <div className="resumen__acciones">
-        {/* disabled: estado visual deshabilitado (ver CSS :disabled) */}
         <button
           type="button"
           className="btn btn--primario"
@@ -70,11 +76,15 @@ function Resumen() {
           onClick={vaciarCarrito}
           disabled={productos.length === 0}
         >
-          Vaciar carrito
+          Vaciar canasta
         </button>
       </div>
 
-      {mensaje && <p className="estado estado--exito">{mensaje}</p>}
+      {mensaje && (
+        <p className="estado estado--exito" role="status" aria-live="polite">
+          {mensaje}
+        </p>
+      )}
     </div>
   );
 }

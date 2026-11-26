@@ -15,8 +15,7 @@ function Inicio() {
             Bienvenido a MercaCauca
           </h1>
           <p className="inicio__descripcion">
-            Explora productos de nuestra vitrina, arma tu canasta paso a paso,
-            ajusta cantidades y revisa el total de tu pedido en línea.
+            Explora productos de nuestra vitrina
           </p>
 
           <div className="inicio__acciones">
