@@ -6,12 +6,12 @@ import useCarritoStore from '../store/useCarritoStore';
 function Header() {
   const navigate = useNavigate();
 
-  //Selector de Zustand que calcula el total de unidades en la canasta
+  // Selector de Zustand: suma todas las unidades guardadas en "productos"
   const totalUnidades = useCarritoStore((state) =>
-    state.items.reduce((acumulado, producto) => acumulado + producto.cantidad, 0)
+    state.productos.reduce((acumulado, producto) => acumulado + producto.cantidad, 0)
   );
 
-  //Actualizaa el título de la pestaña del navegador cuando cambia la canasta
+  // Efecto (RF-01): actualiza el <title> cuando cambia la cantidad en la canasta
   useEffect(() => {
     if (totalUnidades > 0) {
       document.title = `(${totalUnidades}) Evidencia final`;
