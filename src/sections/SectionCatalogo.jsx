@@ -1,18 +1,15 @@
 import { NavLink, Outlet } from 'react-router-dom';
 
-import banner from '../assets/hero.png';
-
 function SectionCatalogo() {
   return (
     <section className="seccion" aria-label="Vitrina de productos">
-      {/* Imagen de portada de la sección Vitrina */}
-      <img
-        src={banner}
-        alt="Portada de la vitrina de MercaCauca"
-        className="seccion__banner"
-      />
+      <header className="seccion__encabezado">
+        <h1 className="seccion__titulo">Vitrina de productos</h1>
+        <p className="seccion__descripcion">
+          Explora y agrega productos a tu canasta.
+        </p>
+      </header>
 
-      {/* Pestañas internas con NavLink ("end" evita que /catalogo quede activo en /catalogo/axios) */}
       <nav className="pestanas" aria-label="Subpáginas de la vitrina">
         <NavLink to="/catalogo" end className="pestanas__item">
           Productos con fetch
@@ -22,7 +19,6 @@ function SectionCatalogo() {
         </NavLink>
       </nav>
 
-      {/* Subpágina activa: ProductosFetch o ProductosAxios */}
       <div className="seccion__contenido">
         <Outlet />
       </div>
