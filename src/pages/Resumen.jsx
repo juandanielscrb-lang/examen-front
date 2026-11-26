@@ -1,12 +1,3 @@
-// ============================================================
-// Resumen.jsx — RESUMEN DE LA COMPRA (RF-10 y RF-11)
-// Ruta: /compras/resumen (hija de SectionCompras)
-//
-// - Calcula totales a partir del estado global (Zustand).
-// - useState local para el mensaje de "compra finalizada".
-// - useEffect para ocultar ese mensaje después de 4 segundos
-//   (temporizador con función de limpieza).
-// ============================================================
 import { useState, useEffect } from 'react';
 
 import { useCarritoStore } from '../store/useCarritoStore.js';

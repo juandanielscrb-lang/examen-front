@@ -29,7 +29,7 @@ function Header() {
       <div className="header__contenedor">
         <div className="header__marca">
           <span className="header__logo" aria-hidden="true">
-            MC
+            STORE
           </span>
           <span className="header__nombre">MercaCauca</span>
         </div>
