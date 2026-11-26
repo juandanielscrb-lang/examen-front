@@ -5,7 +5,7 @@ function Footer() {
     <footer className="footer">
       <div className="footer__contenedor">
         <p className="footer__autor">
-          © {anio} MercaCauca ·  Daniel  Escobar · Ficha 3223898
+          © {anio} MercaCauca ·  Daniel  Escobar · Ficha 3223898 ADSO
         </p>
 
         <nav className="footer__apis" aria-label="APIs utilizadas">
